@@ -1,5 +1,10 @@
 # Mecklenburg County Park Accessibility Analysis
 
+**Author:** Dawit Kahsay  
+**Education:** M.S. Data Science and Engineering, University of Maine  
+**Tools:** PostgreSQL, PostGIS, SQL, and QGIS  
+**Project Date:** November 2026
+
 ## Project Overview
 
 This project analyzes the distribution of public parks and their geographic accessibility across Mecklenburg County, North Carolina.
@@ -59,7 +64,8 @@ The analysis was performed using PostgreSQL and PostGIS.
 - Checked spatial reference systems and geometry types.
 
 ### Step 2: Park Selection
-Selected three park categories for the accessibility analysis:
+
+Selected four park categories for the accessibility analysis:
 
 - Neighborhood Parks
 - Community Parks
@@ -100,20 +106,18 @@ Selected three park categories for the accessibility analysis:
 | Total population analyzed | 1,154,681 |
 | Population in zero-coverage tracts | 136,175 |
 
-Approximately 11.79% of the analyzed population lived in census tracts with zero overlap from the selected park buffers.
+Approximately 11.79% of the total analyzed population lived in census tracts where none of the selected park buffers overlapped the tract.
 
 ## Important Spatial SQL Functions
 
-The project used PostGIS functions including:
+The project used the following PostGIS functions:
 
 - `ST_Buffer()` – Creates distance-based buffers.
 - `ST_Intersects()` – Identifies intersecting geometries.
 - `ST_Intersection()` – Calculates overlapping geometry.
-- `ST_Union()` – Combines spatial geometries.
 - `ST_UnaryUnion()` – Dissolves overlapping geometries.
 - `ST_Area()` – Calculates polygon area.
 - `ST_Transform()` – Converts geometries between coordinate reference systems.
-- `ST_DWithin()` – Evaluates distance-based spatial relationships.
 
 ## Coordinate Reference Systems
 
@@ -126,4 +130,13 @@ Two coordinate reference systems were used:
 
 - A 500-meter buffer represents straight-line proximity, not actual walking distance.
 - Zero buffer overlap does not necessarily mean residents have no access to parks outside their census tract.
-- Census tract coverage percentages represent
+- Census tract coverage percentages represent the proportion of tract land area intersecting the selected park buffers, not the percentage of residents with park access.
+- The analysis does not account for road networks, pedestrian routes, park entrances, or physical barriers.
+
+## Project Files
+
+| File | Description |
+|---|---|
+| `park_accessibility_analysis.sql` | PostgreSQL/PostGIS spatial analysis queries |
+| `Charlotte_Park_Analysis.qgz` | Editable QGIS project |
+| `Mecklenburg_County_Park_Accessibility_Map.png` | Final park accessibility map |
